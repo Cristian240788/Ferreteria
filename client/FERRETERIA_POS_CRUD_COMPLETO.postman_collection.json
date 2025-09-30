@@ -1,0 +1,1384 @@
+{
+  "info": {
+    "name": "🔧 Ferretería POS Backend - CRUD COMPLETO",
+    "description": "Colección completa con TODOS los métodos CRUD del sistema POS de ferretería - Incluye 11 módulos con operaciones GET, POST, PUT, DELETE",
+    "version": "2.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔌 Conexión y Diagnóstico",
+      "item": [
+        {
+          "name": "Ping - Verificar conexión DB",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/ping",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["ping"]
+            }
+          }
+        },
+        {
+          "name": "DB Info - Información de base de datos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/db-info",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["db-info"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 Empleados - CRUD Completo",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todos los empleados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/empleados",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "empleados"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener empleado por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/empleados/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "empleados", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear empleado vendedor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Juan\",\n  \"Apellido\": \"Pérez\",\n  \"DPI\": \"1234567890123\",\n  \"Telefono\": \"12345678\",\n  \"Correo\": \"juan@ferreteria.com\",\n  \"Puesto\": \"Vendedor\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/empleados",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "empleados"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear empleado gerente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"María\",\n  \"Apellido\": \"García\",\n  \"DPI\": \"9876543210987\",\n  \"Telefono\": \"87654321\",\n  \"Correo\": \"maria@ferreteria.com\",\n  \"Puesto\": \"Gerente\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/empleados",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "empleados"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar empleado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Juan Carlos\",\n  \"Apellido\": \"Pérez\",\n  \"DPI\": \"1234567890123\",\n  \"Telefono\": \"12345678\",\n  \"Correo\": \"juancarlos@ferreteria.com\",\n  \"Puesto\": \"Supervisor\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/empleados/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "empleados", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar empleado (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/empleados/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "empleados", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎭 Roles - CRUD Completo",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todos los roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/roles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "roles"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener rol por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/roles/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "roles", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear rol Administrador",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Administrador\",\n  \"Descripcion\": \"Acceso completo al sistema\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/roles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "roles"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear rol Vendedor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Vendedor\",\n  \"Descripcion\": \"Acceso a ventas e inventario\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/roles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "roles"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear rol Gerente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Gerente\",\n  \"Descripcion\": \"Gestión de empleados y reportes\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/roles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "roles"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar rol",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Super Administrador\",\n  \"Descripcion\": \"Acceso total al sistema\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/roles/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "roles", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar rol (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/roles/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "roles", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Usuarios - CRUD Completo",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todos los usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuarios",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuarios/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "🎭 GET - Obtener roles de usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuarios/1/roles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuarios", "1", "roles"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear usuario para empleado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"EmpleadoID\": 1,\n  \"Usuario\": \"jperez\",\n  \"HashClave\": null,\n  \"Salt\": null,\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/usuarios",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear usuario gerente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"EmpleadoID\": 2,\n  \"Usuario\": \"mgarcia\",\n  \"HashClave\": null,\n  \"Salt\": null,\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/usuarios",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuarios"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"EmpleadoID\": 1,\n  \"Usuario\": \"juancarlos\",\n  \"HashClave\": null,\n  \"Salt\": null,\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/usuarios/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuarios", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar usuario (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuarios/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuarios", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔗 Usuario-Rol - CRUD Completo",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todas las asignaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuariorol",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuariorol"]
+            }
+          }
+        },
+        {
+          "name": "👤 GET - Obtener asignaciones por usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuariorol/usuario/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuariorol", "usuario", "1"]
+            }
+          }
+        },
+        {
+          "name": "🎭 GET - Obtener usuarios por rol",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuariorol/rol/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuariorol", "rol", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Asignar rol a usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"UsuarioID\": 1,\n  \"RolID\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/usuariorol",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuariorol"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Asignar múltiples roles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roles\": [1, 2, 3]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/usuariorol/usuario/1/roles",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuariorol", "usuario", "1", "roles"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Remover rol de usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/usuariorol/1/2",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "usuariorol", "1", "2"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏪 Tiendas - CRUD Completo ✨",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todas las tiendas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/tiendas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tiendas"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener tienda por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/tiendas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tiendas", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear tienda central",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Ferretería Central\",\n  \"Direccion\": \"Zona 1, Ciudad de Guatemala\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tiendas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tiendas"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear sucursal norte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Ferretería Sucursal Norte\",\n  \"Direccion\": \"Zona 17, Ciudad de Guatemala\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tiendas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tiendas"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear sucursal sur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Ferretería Sucursal Sur\",\n  \"Direccion\": \"Zona 12, Villa Nueva\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tiendas",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tiendas"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar tienda",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Ferretería Central Actualizada\",\n  \"Direccion\": \"Zona 1, Ciudad de Guatemala - Nueva Dirección\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tiendas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tiendas", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar tienda (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/tiendas/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tiendas", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔧 Tipos de Herramienta - CRUD Completo ✨",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todos los tipos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/tipos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tipos"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener tipo por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/tipos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tipos", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear tipo herramientas manuales",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Herramientas Manuales\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tipos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tipos"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear tipo herramientas eléctricas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Herramientas Eléctricas\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tipos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tipos"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear tipo material construcción",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Material de Construcción\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tipos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tipos"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar tipo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Herramientas Manuales Profesionales\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/tipos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tipos", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar tipo (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/tipos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "tipos", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛠️ Productos - CRUD Completo ✨",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todos los productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/productos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "productos"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener producto por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/productos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear producto martillo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SKU\": \"MART001\",\n  \"Nombre\": \"Martillo de Carpintero 16oz\",\n  \"TipoID\": 1,\n  \"PrecioBase\": 85.50,\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/productos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "productos"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear producto taladro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SKU\": \"TALD001\",\n  \"Nombre\": \"Taladro Inalámbrico 18V\",\n  \"TipoID\": 2,\n  \"PrecioBase\": 450.00,\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/productos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "productos"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear producto cemento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SKU\": \"CEM001\",\n  \"Nombre\": \"Cemento Portland 50kg\",\n  \"TipoID\": 3,\n  \"PrecioBase\": 65.00,\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/productos",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "productos"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar producto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"SKU\": \"MART001\",\n  \"Nombre\": \"Martillo de Carpintero 20oz Profesional\",\n  \"TipoID\": 1,\n  \"PrecioBase\": 95.00,\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/productos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar producto (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/productos/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "productos", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📦 Inventario - CRUD Completo ✨",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todo el inventario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/inventario",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "inventario"]
+            }
+          }
+        },
+        {
+          "name": "🏪 GET - Obtener inventario por tienda",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/inventario/tienda/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "inventario", "tienda", "1"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener inventario específico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/inventario/tienda/1/producto/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "inventario", "tienda", "1", "producto", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Ajustar stock (entrada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TiendaID\": 1,\n  \"ProductoID\": 1,\n  \"Delta\": 25\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/inventario/ajuste",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "inventario", "ajuste"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Ajustar stock (salida)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TiendaID\": 1,\n  \"ProductoID\": 1,\n  \"Delta\": -5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/inventario/ajuste",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "inventario", "ajuste"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Establecer stock específico",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TiendaID\": 1,\n  \"ProductoID\": 1,\n  \"Stock\": 100\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/inventario/establecer",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "inventario", "establecer"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏢 Proveedores - CRUD Completo",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todos los proveedores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/proveedores",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "proveedores"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener proveedor por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/proveedores/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "proveedores", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear proveedor distribuidora",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Distribuidora ABC\",\n  \"NIT\": \"12345678-9\",\n  \"Telefono\": \"23456789\",\n  \"Email\": \"ventas@abc.com\",\n  \"Direccion\": \"Zona 10, Guatemala\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/proveedores",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "proveedores"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear proveedor herramientas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Herramientas XYZ\",\n  \"NIT\": \"98765432-1\",\n  \"Telefono\": \"34567890\",\n  \"Email\": \"compras@xyz.com\",\n  \"Direccion\": \"Zona 12, Guatemala\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/proveedores",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "proveedores"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar proveedor",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nombre\": \"Distribuidora ABC S.A.\",\n  \"NIT\": \"12345678-9\",\n  \"Telefono\": \"23456789\",\n  \"Email\": \"ventas@abcsa.com\",\n  \"Direccion\": \"Zona 10, Guatemala\",\n  \"Activo\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/proveedores/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "proveedores", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar proveedor (soft delete)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/proveedores/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "proveedores", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📋 Órdenes de Compra - CRUD Completo",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todas las órdenes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/ordenescompra",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ordenescompra"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener orden con detalles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/ordenescompra/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ordenescompra", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear orden con productos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TiendaID\": 1,\n  \"ProveedorID\": 1,\n  \"Estado\": \"Pendiente\",\n  \"Detalles\": [\n    {\n      \"ProductoID\": 1,\n      \"Cantidad\": 10,\n      \"CostoUnitario\": 50.00\n    },\n    {\n      \"ProductoID\": 2,\n      \"Cantidad\": 5,\n      \"CostoUnitario\": 120.00\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/ordenescompra",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ordenescompra"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar orden",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"TiendaID\": 1,\n  \"ProveedorID\": 1,\n  \"Subtotal\": 1100.00,\n  \"Impuestos\": 132.00,\n  \"Total\": 1232.00,\n  \"Estado\": \"Aprobada\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/ordenescompra/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ordenescompra", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar orden",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/ordenescompra/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ordenescompra", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📄 OC Detalle - CRUD Completo",
+      "item": [
+        {
+          "name": "📋 GET - Obtener todos los detalles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/ocdetalle",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ocdetalle"]
+            }
+          }
+        },
+        {
+          "name": "📋 GET - Obtener detalles por orden",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/ocdetalle/orden/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ocdetalle", "orden", "1"]
+            }
+          }
+        },
+        {
+          "name": "🔍 GET - Obtener detalle por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/ocdetalle/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ocdetalle", "1"]
+            }
+          }
+        },
+        {
+          "name": "➕ POST - Crear detalle de orden",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"OCID\": 1,\n  \"ProductoID\": 1,\n  \"Cantidad\": 5,\n  \"CostoUnitario\": 45.50\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/ocdetalle",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ocdetalle"]
+            }
+          }
+        },
+        {
+          "name": "✏️ PUT - Actualizar detalle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"OCID\": 1,\n  \"ProductoID\": 1,\n  \"Cantidad\": 8,\n  \"CostoUnitario\": 42.00\n}"
+            },
+            "url": {
+              "raw": "http://localhost:4000/api/ocdetalle/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ocdetalle", "1"]
+            }
+          }
+        },
+        {
+          "name": "🗑️ DELETE - Eliminar detalle",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:4000/api/ocdetalle/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "4000",
+              "path": ["api", "ocdetalle", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

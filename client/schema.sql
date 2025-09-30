@@ -1,0 +1,210 @@
+-- Database schema for FerreteriaPOS (SQL Server)
+
+IF DB_ID('FerreteriaPOS') IS NULL
+BEGIN
+  CREATE DATABASE FerreteriaPOS;
+END
+GO
+USE FerreteriaPOS;
+GO
+
+-- Empleados
+IF OBJECT_ID('Empleados') IS NULL
+CREATE TABLE Empleados (
+  EmpleadoID INT IDENTITY PRIMARY KEY,
+  Nombre VARCHAR(150) NOT NULL,
+  Apellido VARCHAR(150) NOT NULL,
+  DPI VARCHAR(13) UNIQUE NOT NULL,
+  Telefono VARCHAR(30) NULL,
+  Correo VARCHAR(120) NULL,
+  Puesto VARCHAR(80) NULL,
+  FechaIngreso VARCHAR(20) NULL,
+  Activo BIT NOT NULL DEFAULT 1
+);
+GO
+
+-- Usuarios
+IF OBJECT_ID('Usuarios') IS NULL
+CREATE TABLE Usuarios (
+  UsuarioID INT IDENTITY PRIMARY KEY,
+  EmpleadoID INT NOT NULL REFERENCES Empleados(EmpleadoID),
+  Usuario VARCHAR(60) UNIQUE NOT NULL,
+  HashClave VARBINARY(32) NULL,
+  Salt NVARCHAR(36) NULL,
+  Activo BIT NOT NULL DEFAULT 1,
+  FechaAlta VARCHAR(20) NULL
+);
+GO
+
+-- Roles
+IF OBJECT_ID('Roles') IS NULL
+CREATE TABLE Roles (
+  RolID INT IDENTITY PRIMARY KEY,
+  Nombre VARCHAR(40) UNIQUE NOT NULL,
+  Descripcion VARCHAR(150) NULL,
+  Activo BIT NOT NULL DEFAULT 1,
+  FechaAlta VARCHAR(20) NULL
+);
+GO
+
+-- UsuarioRol
+IF OBJECT_ID('UsuarioRol') IS NULL
+CREATE TABLE UsuarioRol (
+  UsuarioID INT NOT NULL REFERENCES Usuarios(UsuarioID),
+  RolID INT NOT NULL REFERENCES Roles(RolID),
+  FechaAlta VARCHAR(20) NULL,
+  CONSTRAINT PK_UsuarioRol PRIMARY KEY (UsuarioID, RolID)
+);
+GO
+
+-- TiposHerramienta
+IF OBJECT_ID('TiposHerramienta') IS NULL
+CREATE TABLE TiposHerramienta (
+  TipoID INT IDENTITY PRIMARY KEY,
+  Nombre VARCHAR(100) UNIQUE NOT NULL,
+  Activo BIT NOT NULL DEFAULT 1,
+  FechaCreacion VARCHAR(20) NULL
+);
+GO
+
+-- Productos
+IF OBJECT_ID('Productos') IS NULL
+CREATE TABLE Productos (
+  ProductoID INT IDENTITY PRIMARY KEY,
+  SKU VARCHAR(60) UNIQUE NOT NULL,
+  Nombre VARCHAR(200) NOT NULL,
+  TipoID INT NULL REFERENCES TiposHerramienta(TipoID),
+  PrecioBase DECIMAL(18,2) NOT NULL DEFAULT 0,
+  Activo BIT NOT NULL DEFAULT 1,
+  FechaAlta VARCHAR(20) NULL
+);
+GO
+
+-- Tiendas
+IF OBJECT_ID('Tiendas') IS NULL
+CREATE TABLE Tiendas (
+  TiendaID INT IDENTITY PRIMARY KEY,
+  Nombre VARCHAR(100) UNIQUE NOT NULL,
+  Direccion VARCHAR(250) NULL,
+  Activo BIT NOT NULL DEFAULT 1,
+  FechaAlta VARCHAR(20) NULL
+);
+GO
+
+-- Inventario
+IF OBJECT_ID('Inventario') IS NULL
+CREATE TABLE Inventario (
+  InventarioID INT IDENTITY PRIMARY KEY,
+  TiendaID INT NOT NULL REFERENCES Tiendas(TiendaID),
+  ProductoID INT NOT NULL REFERENCES Productos(ProductoID),
+  Stock DECIMAL(18,3) NOT NULL DEFAULT 0,
+  FechaActualizacion VARCHAR(20) NULL,
+  CONSTRAINT UQ_Inventario UNIQUE (TiendaID, ProductoID)
+);
+GO
+
+-- MetodosPago
+IF OBJECT_ID('MetodosPago') IS NULL
+CREATE TABLE MetodosPago (
+  MetodoPagoID INT IDENTITY PRIMARY KEY,
+  Nombre VARCHAR(50) UNIQUE NOT NULL,
+  Activo BIT NOT NULL DEFAULT 1,
+  FechaAlta VARCHAR(20) NULL
+);
+GO
+
+-- Ventas
+IF OBJECT_ID('Ventas') IS NULL
+CREATE TABLE Ventas (
+  VentaID INT IDENTITY PRIMARY KEY,
+  TiendaID INT NOT NULL REFERENCES Tiendas(TiendaID),
+  UsuarioID INT NOT NULL REFERENCES Usuarios(UsuarioID),
+  Fecha VARCHAR(20) NULL,
+  Subtotal DECIMAL(18,2) NOT NULL,
+  Impuestos DECIMAL(18,2) NOT NULL,
+  Total DECIMAL(18,2) NOT NULL,
+  Estado VARCHAR(20) NOT NULL
+);
+GO
+
+-- VentasDetalle
+IF OBJECT_ID('VentasDetalle') IS NULL
+CREATE TABLE VentasDetalle (
+  VDetalleID INT IDENTITY PRIMARY KEY,
+  VentaID INT NOT NULL REFERENCES Ventas(VentaID),
+  ProductoID INT NOT NULL REFERENCES Productos(ProductoID),
+  Cantidad DECIMAL(18,3) NOT NULL,
+  PrecioUnitario DECIMAL(18,4) NOT NULL,
+  Descuento DECIMAL(18,4) NOT NULL DEFAULT 0,
+  Fecha VARCHAR(20) NULL
+);
+GO
+
+-- Pagos
+IF OBJECT_ID('Pagos') IS NULL
+CREATE TABLE Pagos (
+  PagoID INT IDENTITY PRIMARY KEY,
+  VentaID INT NOT NULL REFERENCES Ventas(VentaID),
+  MetodoPagoID INT NOT NULL REFERENCES MetodosPago(MetodoPagoID),
+  Monto DECIMAL(18,2) NOT NULL,
+  Moneda CHAR(3) NOT NULL DEFAULT 'GTQ',
+  ProveedorPOS VARCHAR(60) NULL,
+  TokenPago VARCHAR(120) NULL,
+  Ultimos4 VARCHAR(4) NULL,
+  MarcaTarjeta VARCHAR(20) NULL,
+  Estado VARCHAR(20) NOT NULL,
+  Fecha VARCHAR(20) NULL
+);
+GO
+
+-- Proveedores
+IF OBJECT_ID('Proveedores') IS NULL
+CREATE TABLE Proveedores (
+  ProveedorID INT IDENTITY PRIMARY KEY,
+  Nombre VARCHAR(150) UNIQUE NOT NULL,
+  NIT VARCHAR(30) NULL,
+  Telefono VARCHAR(30) NULL,
+  Email VARCHAR(120) NULL,
+  Direccion VARCHAR(250) NULL,
+  Activo BIT NOT NULL DEFAULT 1,
+  FechaAlta VARCHAR(20) NULL
+);
+GO
+
+-- OrdenesCompra
+IF OBJECT_ID('OrdenesCompra') IS NULL
+CREATE TABLE OrdenesCompra (
+  OCID INT IDENTITY PRIMARY KEY,
+  TiendaID INT NOT NULL REFERENCES Tiendas(TiendaID),
+  ProveedorID INT NOT NULL REFERENCES Proveedores(ProveedorID),
+  Fecha VARCHAR(20) NULL,
+  Subtotal DECIMAL(18,2) NOT NULL,
+  Impuestos DECIMAL(18,2) NOT NULL,
+  Total DECIMAL(18,2) NOT NULL,
+  Estado VARCHAR(20) NOT NULL
+);
+GO
+
+-- OC_Detalle
+IF OBJECT_ID('OC_Detalle') IS NULL
+CREATE TABLE OC_Detalle (
+  OCDID INT IDENTITY PRIMARY KEY,
+  OCID INT NOT NULL REFERENCES OrdenesCompra(OCID),
+  ProductoID INT NOT NULL REFERENCES Productos(ProductoID),
+  Cantidad DECIMAL(18,3) NOT NULL,
+  CostoUnitario DECIMAL(18,4) NOT NULL,
+  Fecha VARCHAR(20) NULL
+);
+GO
+
+-- EmpleadoTienda
+IF OBJECT_ID('EmpleadoTienda') IS NULL
+CREATE TABLE EmpleadoTienda (
+  EmpleadoTiendaID INT IDENTITY PRIMARY KEY,
+  EmpleadoID INT NOT NULL REFERENCES Empleados(EmpleadoID),
+  TiendaID INT NOT NULL REFERENCES Tiendas(TiendaID),
+  FechaInicio VARCHAR(20) NULL,
+  FechaFin VARCHAR(20) NULL,
+  Activo BIT NOT NULL DEFAULT 1
+);
+GO
